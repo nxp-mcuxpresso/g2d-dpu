@@ -1,7 +1,7 @@
 # G2D-DPU build file for i.MX95 CM7 apps using the SDK build system
 
 if(CONFIG_MCUX_COMPONENT_middleware.g2d.cm7)
-    mcux_component_version(2.4.0)
+    mcux_component_version(2.6.0)
 
     set(G2D_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/source")
 
