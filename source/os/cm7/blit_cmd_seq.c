@@ -35,12 +35,12 @@ static volatile uint32_t* interrupt_enable = (uint32_t*)&(DISPLAY_SEERIS->CMDSEQ
 static volatile uint32_t* interrupt_preset = (uint32_t*)&(DISPLAY_SEERIS->CMDSEQIRQ_INTERRUPTPRESET1);
 static volatile uint32_t* interrupt_clear  = (uint32_t*)&(DISPLAY_SEERIS->CMDSEQIRQ_INTERRUPTCLEAR1);
 
-int check_timeout_cmd_seq(int start_ticks, Timeout_type type)
+int check_timeout_cmd_seq(uint32_t start_ticks, Timeout_type type)
 {
-    int seconds_passed = (hal_get_current_time() - start_ticks)
+    uint32_t seconds_passed = (hal_get_current_time() - start_ticks)
                                 / CLOCK_TICKS_PER_SEC;
 
-    if (seconds_passed == TIMEOUT_SECONDS)
+    if (seconds_passed >= TIMEOUT_SECONDS)
     {
         switch (type)
         {
@@ -65,7 +65,7 @@ int check_timeout_cmd_seq(int start_ticks, Timeout_type type)
 // wait until all pending instructions have been processed
 static int wait_cmd_seq_idle(void)
 {
-    int start = hal_get_current_time();
+    uint32_t start = hal_get_current_time();
 
     // poll the idle flag of CMD SEQ status
     while ((*cmd_seq_status & CMDSEQ_IDLE_MASK) == 0)
@@ -79,9 +79,9 @@ static int wait_cmd_seq_idle(void)
 }
 
 // wait until the command FIFO has space for another list
-static int wait_fifospace(int list_size)
+static int wait_fifospace(uint32_t list_size)
 {
-    int start = hal_get_current_time();
+    uint32_t start = hal_get_current_time();
 
     // poll status until it returns sufficient space
     while ((*cmd_seq_status & CMDSEQ_FIFOSPACE_MASK) < list_size)
@@ -136,7 +136,6 @@ int cmd_seq_deinit(void)
     }
     else {
         free(fifo);
-        fifo = NULL;
     }
 
     DISPLAY_SEERIS->CMDSEQ_BUFFERADDRESS = 0;
@@ -180,7 +179,7 @@ int blit_wait_completion(void)
     *cmd_seq_fifo = (uint32_t)interrupt_preset;
     *cmd_seq_fifo = SEQUENCE_COMPLETE_INT;
 
-    int start = hal_get_current_time();
+    uint32_t start = hal_get_current_time();
 
     // wait for the sequence complete interrupt
     while ((*interrupt_status & SEQUENCE_COMPLETE_INT) == 0)

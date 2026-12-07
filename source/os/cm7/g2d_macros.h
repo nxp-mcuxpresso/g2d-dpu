@@ -26,9 +26,9 @@ typedef enum {
     TIMEOUT_BLIT_FRAME_STORE = 5
 } Timeout_type;
 
-uint32_t hal_print(const char *format, ...);
+int hal_print(const char *format, ...);
 void hal_mutex_lock(void);
 void hal_mutex_unlock(void);
-int hal_get_current_time(void);
+uint32_t hal_get_current_time(void);
 
 #endif

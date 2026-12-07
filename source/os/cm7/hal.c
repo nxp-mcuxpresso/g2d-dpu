@@ -11,6 +11,7 @@
 #include <stdarg.h>
 #include "fsl_debug_console.h"
 #include "fsl_common_arm.h"
+#include "g2d_macros.h"
 
 #define DISPLAYMIX_TO_IRQSTEER7_CHANNEL 0x7U
 #define IRQSTEER7_TO_NVIC_MODULE 219
@@ -34,7 +35,7 @@ void hal_deinit_DPU_IRQ(void)
 }
 
 // printf wrapper
-uint32_t hal_print(const char *format, ...) 
+int hal_print(const char *format, ...)
 {
     va_list args;
     va_start(args, format);
@@ -58,20 +59,19 @@ uint32_t hal_print(const char *format, ...)
     return result;
 }
 
-// read TS Timer timestamp
-int hal_get_current_time(void)
+// read TS Timer timestamp (low 32 bits)
+uint32_t hal_get_current_time(void)
 {
     uint32_t reg_l;
-    uint32_t reg_h;
     uint32_t regPrimask = DisableGlobalIRQ();
 
     reg_l = TSTMR_BASE->L;
     __DMB();
-    reg_h = TSTMR_BASE->H;
+    (void)TSTMR_BASE->H;
 
     EnableGlobalIRQ(regPrimask);
 
-    return (uint64_t)reg_l | (((uint64_t)reg_h) << 32U);
+    return reg_l;
 }
 
 // use global IRQ to replace OS mutex locking

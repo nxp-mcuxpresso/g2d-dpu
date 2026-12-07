@@ -27,12 +27,12 @@ static void drive_blit_config(struct be_blit_cfg* blitCfg);
 static volatile bool shadow_load_complete = true;
 static volatile bool frame_store_complete = false;
 
-int check_timeout_blit_eng(int start_ticks, Timeout_type type)
+int check_timeout_blit_eng(uint32_t start_ticks, Timeout_type type)
 {
-    int seconds_passed = (hal_get_current_time() - start_ticks)
+    uint32_t seconds_passed = (hal_get_current_time() - start_ticks)
                                 / CLOCK_TICKS_PER_SEC;
 
-    if (seconds_passed == TIMEOUT_SECONDS)
+    if (seconds_passed >= TIMEOUT_SECONDS)
     {
         switch (type)
         {
@@ -53,7 +53,7 @@ int check_timeout_blit_eng(int start_ticks, Timeout_type type)
 
 int blit_push_configuration(struct be_blit_cfg* blitCfg)
 {
-    int start = hal_get_current_time();
+    uint32_t start = hal_get_current_time();
 
     // make sure previous operation was executed
     while (shadow_load_complete == false)
@@ -86,7 +86,7 @@ int blit_push_configuration(struct be_blit_cfg* blitCfg)
 // wait for Store unit to store the blit result
 int blit_wait_completion(void)
 {
-    int start = hal_get_current_time();
+    uint32_t start = hal_get_current_time();
 
     while (frame_store_complete == false)
     {

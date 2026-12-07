@@ -28,7 +28,6 @@ static int g2d_buf_free(int devfd, struct g2d_buf *buf)
 
     if (buf) {
         free(buf);
-        buf = NULL;
     }
 
     return G2D_STATUS_OK;
@@ -41,6 +40,12 @@ static struct g2d_buf *g2d_buf_alloc(int devfd, int size, int cacheable)
     struct g2d_buf* buf = (struct g2d_buf *)malloc(sizeof(struct g2d_buf));
     if (!buf) {
         g2d_printf("malloc g2d_buf structure failed! (size = %d)\n", (int)sizeof(struct g2d_buf));
+        return NULL;
+    }
+
+    if (size <= 0) {
+        g2d_printf("invalid g2d_buf size (%d)\n", size);
+        free(buf);
         return NULL;
     }
 
