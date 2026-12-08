@@ -2,34 +2,35 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-11-15T12:36:51Z",
+    "created": "2026-12-08T10:52:49Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.28"
   },
-  "name": "imx-g2d-dpu-lf-6.18.54-2.2.0",
+  "name": "BM-G2D-2.6.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/9f093389-bf97-44e9-b4ec-eb222379943f",
+  "documentNamespace": "https://nxp.com/spdx/6a61e213-39a1-47c5-b6c9-e6b5cf71a2aa",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-9f093389-bf97-44e9-b4ec-eb222379943f",
-      "name": "imx-g2d-dpu",
-      "versionInfo": "lf-6.18.54-2.2.0",
+      "SPDXID": "SPDXRef-package-6a61e213-39a1-47c5-b6c9-e6b5cf71a2aa",
+      "name": "BM-G2D",
+      "versionInfo": "2.6.0",
       "licenseConcluded": "(BSD-3-Clause)",
       "licenseDeclared": "(BSD-3-Clause)",
-      "downloadLocation": "https://github.com/nxp-imx/imx-dpu-g2d -b lf-6.18.54-2.2.0",
+      "downloadLocation": "https://github.com/nxp-mcuxpresso/g2d-dpu",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
-      "filesAnalyzed": false
+      "filesAnalyzed": false,
+      "comment": "Code delivered using nxp.com MCUXpresso i.MX95 SDK download.  Code also available from g2d-dpu GitHub repository."
     }
   ],
   "relationships": [
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-9f093389-bf97-44e9-b4ec-eb222379943f"
+      "relatedSpdxElement": "SPDXRef-package-6a61e213-39a1-47c5-b6c9-e6b5cf71a2aa"
     }
   ]
 }
