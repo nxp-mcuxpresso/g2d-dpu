@@ -3,6 +3,10 @@
 if(CONFIG_MCUX_COMPONENT_middleware.g2d.cm7)
     mcux_component_version(2.6.0)
 
+    if(COMMAND _mcux_register_compile_target)
+        _mcux_register_compile_target(g2d)
+    endif()
+
     set(G2D_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/source")
 
     add_library(g2d STATIC
